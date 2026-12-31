@@ -49,22 +49,28 @@ pipeline {
         }
 
         stage('SonarQube Analysis + Quality Gate') {
-    steps {
-        withSonarQubeEnv('sonarqube') {
-            sh 'mvn -B verify sonar:sonar -Dsonar.projectKey=book-library -Dsonar.coverage.jacoco.xmlReportPaths=target/site/jacoco/jacoco.xml'
-        }
-        timeout(time: 5, unit: 'MINUTES') {
-            waitForQualityGate abortPipeline: true
-        }
-    }
-    post {
-        always {
-            jacoco execPattern: 'target/jacoco.exec',
-                   classPattern: 'target/classes',
-                   sourcePattern: 'src/main/java'
-        }
-    }
+            steps {
+                withCredentials([string(credentialsId: 'sonar-token', variable: 'SONAR_TOKEN')]) {
+    sh '''
+        export SONAR_TOKEN
+        mvn -B verify sonar:sonar \
+          -Dsonar.projectKey=book-library \
+          -Dsonar.host.url=http://sonarqube:9000 \
+          -Dsonar.coverage.jacoco.xmlReportPaths=target/site/jacoco/jacoco.xml
+    '''
 }
+                timeout(time: 5, unit: 'MINUTES') {
+                    waitForQualityGate abortPipeline: true
+                }
+            }
+            post {
+                always {
+                    jacoco execPattern: 'target/jacoco.exec',
+                           classPattern: 'target/classes',
+                           sourcePattern: 'src/main/java'
+                }
+            }
+        }
 
         stage('Package') {
             steps {
