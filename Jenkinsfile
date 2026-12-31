@@ -91,12 +91,12 @@ pipeline {
         }
 
         stage('Deploy') {
-            steps {
-                sh 'docker compose down || true'
-                sh 'docker compose up -d --build --wait --wait-timeout 180'
-                sh 'docker compose ps'
-            }
-        }
+    steps {
+        sh 'docker compose --env-file .env down || true'
+        sh 'docker compose --env-file .env up -d --build --wait --wait-timeout 180'
+        sh 'docker compose ps'
+    }
+}
 
         stage('Tests fonctionnels') {
             steps {
