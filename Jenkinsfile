@@ -72,7 +72,7 @@ pipeline {
 
         stage('Build Docker Image') {
             steps {
-                sh "docker build -t ${DOCKER_REPO}:${BUILD_NUMBER} -t ${DOCKER_REPO}:latest ."
+                sh "sudo docker build -t ${DOCKER_REPO}:${BUILD_NUMBER} -t ${DOCKER_REPO}:latest ."
             }
         }
 
@@ -84,17 +84,17 @@ pipeline {
                     passwordVariable: 'DOCKER_PASS'
                 )]) {
                     sh 'echo "$DOCKER_PASS" | docker login -u "$DOCKER_USER" --password-stdin'
-                    sh "docker push ${DOCKER_REPO}:${BUILD_NUMBER}"
-                    sh "docker push ${DOCKER_REPO}:latest"
+                    sh "sudo docker push ${DOCKER_REPO}:${BUILD_NUMBER}"
+                    sh "sudo docker push ${DOCKER_REPO}:latest"
                 }
             }
         }
 
         stage('Deploy') {
             steps {
-                sh 'docker compose down || true'
-                sh 'docker compose up -d --build'
-                sh 'docker compose ps'
+                sh 'sudo docker compose down || true'
+                sh 'sudo docker compose up -d --build'
+                sh 'sudo docker compose ps'
             }
         }
 
