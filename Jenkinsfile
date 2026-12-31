@@ -10,6 +10,7 @@ pipeline {
         DOCKER_REPO   = "mouadhjedli/book-library"
         SONAR_PROJECT = "book-library"
         SONAR_HOST    = "http://sonarqube:9000"
+        SONAR_AUTH_TOKEN = "sqa_fbbe54b8806297eaab6bca1ca338910f9eeab38a"
     }
 
     stages {
