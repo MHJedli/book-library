@@ -50,7 +50,7 @@ pipeline {
 
         stage('SonarQube Analysis + Quality Gate') {
     steps {
-        withSonarQubeEnv('SonarQube') {
+        withSonarQubeEnv('sonarqube') {
             sh 'mvn -B verify sonar:sonar -Dsonar.projectKey=book-library -Dsonar.coverage.jacoco.xmlReportPaths=target/site/jacoco/jacoco.xml'
         }
         timeout(time: 5, unit: 'MINUTES') {
