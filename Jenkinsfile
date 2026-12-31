@@ -9,7 +9,7 @@ pipeline {
     environment {
         DOCKER_REPO   = "mouadhjedli/book-library"
         SONAR_PROJECT = "book-library"
-        SONAR_HOST    = "http://sonarqube:9000"
+        SONAR_HOST    = "http://localhost:9000"
     }
 
     stages {
