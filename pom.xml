@@ -11,10 +11,10 @@
     <relativePath/>
   </parent>
 
-  <groupId>com.bhandmb</groupId>
-  <artifactId>book-library-api</artifactId>
+  <groupId>com.mh</groupId>
+  <artifactId>book-library</artifactId>
   <version>1.0.0</version>
-  <name>book-library-api</name>
+  <name>book-library</name>
   <description>RESTful Book Library API built with Spring Boot</description>
 
   <properties>

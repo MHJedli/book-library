@@ -28,7 +28,7 @@ pipeline {
 
         stage('Tests unitaires') {
             steps {
-                sh 'mvn -B test -Dtest="com.mh.booklibrary.BookServiceImplTest"'
+                sh 'mvn -B test -Dtest="com/mh/booklibrary/BookServiceImplTest"'
             }
             post {
                 always {
@@ -39,7 +39,7 @@ pipeline {
 
         stage('Tests intégration') {
             steps {
-                sh 'mvn -B test -Dtest="com.mh.booklibrary.integration.*"'
+                sh 'mvn -B test -Dtest="com/mh/booklibrary/integration/*"'
             }
             post {
                 always {
@@ -108,7 +108,7 @@ pipeline {
 
         stage('Tests fonctionnels') {
             steps {
-                sh 'mvn -B test -Dtest="com.mh.booklibrary.functional.*"'
+                sh 'mvn -B test -Dtest="com/mh/booklibrary/functional/*"'
             }
             post {
                 always {
