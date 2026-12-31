@@ -52,10 +52,10 @@ pipeline {
             steps {
                 withCredentials([string(credentialsId: 'sonar-token', variable: 'SONAR_TOKEN')]) {
                     sh """
+                        export ${SONAR_TOKEN}
                         mvn -B verify sonar:sonar \
                           -Dsonar.projectKey=${SONAR_PROJECT} \
                           -Dsonar.host.url=${SONAR_HOST} \
-                          -Dsonar.token=${SONAR_TOKEN} \
                           -Dsonar.coverage.jacoco.xmlReportPaths=target/site/jacoco/jacoco.xml
                     """
                 }
