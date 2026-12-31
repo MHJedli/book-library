@@ -50,17 +50,18 @@ pipeline {
 
         stage('SonarQube Analysis + Quality Gate') {
     steps {
-        withCredentials([string(credentialsId: 'sonar-token', variable: 'SONAR_TOKEN')]) {
-            sh '''
-                mvn -B verify sonar:sonar \
-                  -Dsonar.projectKey=book-library \
-                  -Dsonar.host.url=http://sonarqube:9000 \
-                  -Dsonar.token=$SONAR_TOKEN \
-                  -Dsonar.coverage.jacoco.xmlReportPaths=target/site/jacoco/jacoco.xml
-            '''
+        withSonarQubeEnv('sonarqube') {
+            sh 'mvn -B verify sonar:sonar -Dsonar.projectKey=book-library -Dsonar.host.url=http://sonarqube:9000 -Dsonar.token=$SONAR_AUTH_TOKEN -Dsonar.coverage.jacoco.xmlReportPaths=target/site/jacoco/jacoco.xml'
         }
         timeout(time: 5, unit: 'MINUTES') {
             waitForQualityGate abortPipeline: true
+        }
+    }
+    post {
+        always {
+            jacoco execPattern: 'target/jacoco.exec',
+                   classPattern: 'target/classes',
+                   sourcePattern: 'src/main/java'
         }
     }
 }
