@@ -93,7 +93,7 @@ pipeline {
         stage('Deploy') {
             steps {
                 sh 'docker compose down || true'
-                sh 'docker compose up -d --build'
+                sh 'docker compose up -d --build --wait --wait-timeout 180'
                 sh 'docker compose ps'
             }
         }
